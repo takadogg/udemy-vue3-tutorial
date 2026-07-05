@@ -1,22 +1,41 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 
-const message = ref('hello, Vue.js!')
-const count = ref(99)
-const user = ref({
-  lastName: 'Ito',
-  firstName: 'Takaaki',
-  prefecture: 'Kanagawa'
-})
+const message = ref("hello, Vue.js!")
+
+const toggle = ref(true)
+
 const colors = ref(['Red', 'Green', 'Blue'])
+
+const user = ref({
+    firstName: 'Ito',
+    lastName: 'Takaaki',
+    age: 23
+})
+
+const now = ref('-')
+
+const onClick = () => {
+    // console.log("onClick")
+    now.value = new Date().toLocaleString()
+}
 </script>
 
 <template>
-<p>{{ message }}</p>
-<p>{{ count }}</p>
-<p>{{ user.prefecture }}</p>
-<p>{{ colors[1] }}</p>
+<input type="text" v-bind:value=message>
 
+<p v-if=toggle>hello</p>
+
+<li v-for="(color, i) in colors">
+  {{ i + 1 }}. {{ color }}
+</li>
+
+<ul>
+    <li v-for="(value, key) in user">{{ key }}: {{ value }}</li>
+</ul>
+
+<button v-on:click="onClick">Click!</button>
+<p>{{ now }}</p>
 </template>
 
 <style scoped></style>
