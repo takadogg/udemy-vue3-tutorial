@@ -1,48 +1,37 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import Hello from './components/Hello.vue';
 
-const message = ref("hello, Vue.js!")
+type Todo = {
+    name: string,
+    isCompleted: boolean
+}
 
-const toggle = ref(true)
+const newItem = ref<string>('')
+const todos = ref<Todo[]>([])
 
-const colors = ref(['Red', 'Green', 'Blue'])
+function addItem() {
+    if(newItem.value === '') return
 
-const user = ref({
-    firstName: 'Ito',
-    lastName: 'Takaaki',
-    age: 23
-})
-
-const now = ref('-')
-
-const onClick = () => {
-    // console.log("onClick")
-    now.value = new Date().toLocaleString()
+    let todo: Todo = {
+        name: newItem.value,
+        isCompleted: false
+    }
+    todos.value.push(todo)
+    newItem.value = ''
 }
 </script>
 
 <template>
-
-<Hello />
-
-<!-- 以下、ディレクティブのセクションまで -->
-<div>
-    <input type="text" v-bind:value=message>
-
-    <p v-if=toggle>hello</p>
-
-    <li v-for="(color, i) in colors">
-    {{ i + 1 }}. {{ color }}
-    </li>
+    <h2>TODO List</h2>
+    <form v-on:submit.prevent>
+        <input type="text" v-model="newItem">
+        <button v-on:click="addItem">Add</button>
+    </form>
 
     <ul>
-        <li v-for="(value, key) in user">{{ key }}: {{ value }}</li>
+        <li v-for="todo in todos">{{ todo.name }}</li>
     </ul>
 
-    <button v-on:click="onClick">Click!</button>
-    <p>{{ now }}</p>
-</div>
 </template>
 
 <style scoped></style>
