@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
+import Hello from './components/Hello.vue';
 
 const message = ref("hello, Vue.js!")
 
@@ -22,20 +23,26 @@ const onClick = () => {
 </script>
 
 <template>
-<input type="text" v-bind:value=message>
 
-<p v-if=toggle>hello</p>
+<Hello />
 
-<li v-for="(color, i) in colors">
-  {{ i + 1 }}. {{ color }}
-</li>
+<!-- 以下、ディレクティブのセクションまで -->
+<div>
+    <input type="text" v-bind:value=message>
 
-<ul>
-    <li v-for="(value, key) in user">{{ key }}: {{ value }}</li>
-</ul>
+    <p v-if=toggle>hello</p>
 
-<button v-on:click="onClick">Click!</button>
-<p>{{ now }}</p>
+    <li v-for="(color, i) in colors">
+    {{ i + 1 }}. {{ color }}
+    </li>
+
+    <ul>
+        <li v-for="(value, key) in user">{{ key }}: {{ value }}</li>
+    </ul>
+
+    <button v-on:click="onClick">Click!</button>
+    <p>{{ now }}</p>
+</div>
 </template>
 
 <style scoped></style>
