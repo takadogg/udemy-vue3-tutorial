@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 
-const message = ref("Hello Vue.js")
+const message = ref('Hello <span style="color:red;">Vue.js</span>')
 
 </script>
 
 <template>
-    
-    <p v-pre>{{ message }}</p>
+    <p>{{ message }}</p>
+    <p v-html="message"></p>
 
 </template>
 
