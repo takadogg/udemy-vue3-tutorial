@@ -3,7 +3,7 @@ import { ref } from 'vue';
 
 type Todo = {
     name: string,
-    isCompleted: boolean
+    isDone: boolean
 }
 
 const newItem = ref<string>('')
@@ -14,10 +14,19 @@ function addItem() {
 
     let todo: Todo = {
         name: newItem.value,
-        isCompleted: false
+        isDone: false
     }
     todos.value.push(todo)
     newItem.value = ''
+}
+
+function deleteItem(index: number) {
+    // 自分の実装
+    // const newTodos = todos.value.filter((todo) => todo !== todos.value[index])
+    // todos.value = newTodos
+
+    // 模範解答: splice()を使用
+    todos.value.splice(index, 1)
 }
 </script>
 
@@ -29,9 +38,24 @@ function addItem() {
     </form>
 
     <ul>
-        <li v-for="todo in todos">{{ todo.name }}</li>
+        <li v-for="(todo, index) in todos">
+            <input type="checkbox" v-model="todo.isDone">
+            <span :class="{ done: todo.isDone }">
+                {{ todo.name }}
+            </span>
+            <button v-on:click="deleteItem(index)">Delete</button>
+        </li>
     </ul>
+    <pre>{{ todos }}</pre>
 
 </template>
 
-<style scoped></style>
+<style scoped>
+ul {
+    list-style: none;
+}
+
+li > span.done {
+    text-decoration: line-through;
+}
+</style>
