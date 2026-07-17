@@ -1,14 +1,26 @@
 <script setup lang="ts">
-import { ref } from 'vue';
+import { computed, ref, watch } from 'vue';
 
-const message = ref('Hello <span style="color:red;">Vue.js</span>')
+const km = ref<number>(0)
+const m = ref<number>(0)
 
+watch(
+    () => km.value,
+    () => {
+        m.value = km.value * 1000
+    }
+)
+watch(
+    () => m.value,
+    () => {
+        km.value = m.value / 1000
+    }
+)
 </script>
 
 <template>
-    <p>{{ message }}</p>
-    <p v-html="message"></p>
-
+    <input type="text" v-model="km">km</input><br>
+    <input type="text" v-model="m">m</input>
 </template>
 
 <style scoped>
