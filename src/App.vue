@@ -1,26 +1,30 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
 
-const km = ref<number>(0)
-const m = ref<number>(0)
+const lastName = ref('')
+const firstName = ref('')
+
+// const fullName = computed(() => {
+//     return `${lastName.value} ${firstName.value}`
+// })
+
+const fullName = ref('')
 
 watch(
-    () => km.value,
-    () => {
-        m.value = km.value * 1000
-    }
+    () => lastName.value,
+    () => fullName.value = `${lastName.value} ${firstName.value}`
 )
 watch(
-    () => m.value,
-    () => {
-        km.value = m.value / 1000
-    }
+    () => firstName.value,
+    () => fullName.value = `${lastName.value} ${firstName.value}`
 )
 </script>
 
 <template>
-    <input type="text" v-model="km">km</input><br>
-    <input type="text" v-model="m">m</input>
+    <input type="text" placeholder="名字" v-model="lastName">
+    <input type="text" placeholder="氏名" v-model="firstName">
+
+    <p>{{ fullName }}</p>
 </template>
 
 <style scoped>
