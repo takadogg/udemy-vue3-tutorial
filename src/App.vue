@@ -1,63 +1,56 @@
 <script setup lang="ts">
-import axios from 'axios';
-import { debounce } from 'lodash-es';
-import { onMounted, ref, watch } from 'vue';
+import { ref } from 'vue';
 
-const items = ref(null)
-const keyword = ref('')
-const message = ref('')
-const debouncedGetAnswer = debounce(getAnswer, 1000)
+// const largeClass = 'large'
+// const dangerClass = 'text-danger'
 
-function getAnswer() {
-    if(keyword.value === '') {
-        console.log('karamoji')
-        items.value = null
-        return
-    }
+// const classObject = {
+//     large: true,
+//     'text-danger': true
+// }
 
-    message.value = 'Loding...'
-
-    const params = { page: 1, per_page: 20, query: keyword.value }
-    axios.get('https://qiita.com/api/v2/items', { params })
-        .then(function(response){
-            // console.log('response')
-            items.value = response.data
-        })
-        .catch(function(error){
-            message.value = 'Error!' + error
-        })
-        .finally(function() {
-            message.value = ''
-        })
-    
+const largeClass = {
+    large: true,
+    'bg-gray': true
 }
-
-
-watch(
-    () => keyword.value,
-    (newKeyword) => {
-        console.log(newKeyword)
-        message.value = 'Waiting for you to stop typing...'
-        debouncedGetAnswer()
-    }
-)
+const dangerClass = {
+    'text-danger': true
+}
+const isLarge = ref(false)
 </script>
 
 <template>
-    <p>
-        <input type="text" v-model="keyword">
+    <!-- <p>
+        Hello <span v-bind:class="largeClass">Vue.js</span>
     </p>
-    <p>{{ message }}</p>
-    <ul>
-        <li v-for="item in items">
-            <a v-bind:href="item.url" target="_blank">
-                {{ item.title }}
-            </a> 
-            likes: {{ item.likes_count }}
-        </li>
-    </ul>
+    <p>
+        Hello <span v-bind:class="[largeClass, dangerClass]">Vue.js</span>
+    </p> -->
+
+    <!-- <p>
+        Hello <span v-bind:class="classObject">Vue.js</span>
+    </p> -->
+
+        <p>
+        Hello <span v-bind:class="[isLarge ? largeClass : '', dangerClass]">Vue.js</span>
+    </p>
+
 </template>
 
 <style scoped>
+.large {
+    font-size: 36px
+}
 
+.text-danger {
+    color: red;
+}
+
+.bg-gray {
+    background-color: gray;
+}
+
+.text-blue {
+    color: blue;
+}
 </style>
