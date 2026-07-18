@@ -1,21 +1,17 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 
-const counter = ref(0)
 const message = ref('')
-
-function onClick(event: Event, value: string) {
-    console.log(message)
-    message.value = value
-
-    console.log(event)
+function clickHandler() {
+    message.value = new Date().toLocaleTimeString()
 }
 </script>
 
 <template>
-<button v-on:click="onClick($event, 'Vue.js')">Click!</button>
-<p>{{ message }}</p>
-
+    <button v-on:click.once="clickHandler">
+        Now
+    </button>
+    <p>{{ message }}</p>
 </template>
 
 <style scoped>
