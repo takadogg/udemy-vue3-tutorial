@@ -1,56 +1,26 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 
-// const largeClass = 'large'
-// const dangerClass = 'text-danger'
+const counter = ref(0)
 
-// const classObject = {
-//     large: true,
-//     'text-danger': true
-// }
-
-const largeClass = {
-    large: true,
-    'bg-gray': true
+function onClick(event: Event) {
+    counter.value++
+    console.log(event)
+    const target = event.target as HTMLButtonElement
+    console.log(target)
+    console.log(target.tagName)
+    console.log(target.innerHTML)
+    console.log(target.type)
+    console.log(target.id)
 }
-const dangerClass = {
-    'text-danger': true
-}
-const isLarge = ref(false)
 </script>
 
 <template>
-    <!-- <p>
-        Hello <span v-bind:class="largeClass">Vue.js</span>
-    </p>
-    <p>
-        Hello <span v-bind:class="[largeClass, dangerClass]">Vue.js</span>
-    </p> -->
-
-    <!-- <p>
-        Hello <span v-bind:class="classObject">Vue.js</span>
-    </p> -->
-
-        <p>
-        Hello <span v-bind:class="[isLarge ? largeClass : '', dangerClass]">Vue.js</span>
-    </p>
+<button v-on:click="onClick">Click!</button>
+<p>{{ counter }}</p>
 
 </template>
 
 <style scoped>
-.large {
-    font-size: 36px
-}
 
-.text-danger {
-    color: red;
-}
-
-.bg-gray {
-    background-color: gray;
-}
-
-.text-blue {
-    color: blue;
-}
 </style>
