@@ -1,34 +1,61 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue';
+import axios from 'axios';
+import { debounce } from 'lodash-es';
+import { onMounted, ref, watch } from 'vue';
 
-const colors = ref([
-    { name: 'Red'},
-    { name: 'Green'},
-    { name: 'Blue'},
-])
+const items = ref(null)
+const keyword = ref('')
+const message = ref('')
+const debouncedGetAnswer = debounce(getAnswer, 1000)
 
-watch (
-    () => colors.value,
-    () => {
-        console.log('Update!')
-    },
-    { deep: true }
-)
+function getAnswer() {
+    if(keyword.value === '') {
+        console.log('karamoji')
+        items.value = null
+        return
+    }
 
-function onClick() {
-    if (!colors.value[1]) return
+    message.value = 'Loding...'
 
-    colors.value[1].name = 'White'
+    const params = { page: 1, per_page: 20, query: keyword.value }
+    axios.get('https://qiita.com/api/v2/items', { params })
+        .then(function(response){
+            // console.log('response')
+            items.value = response.data
+        })
+        .catch(function(error){
+            message.value = 'Error!' + error
+        })
+        .finally(function() {
+            message.value = ''
+        })
+    
 }
+
+
+watch(
+    () => keyword.value,
+    (newKeyword) => {
+        console.log(newKeyword)
+        message.value = 'Waiting for you to stop typing...'
+        debouncedGetAnswer()
+    }
+)
 </script>
 
 <template>
-<ul>
-    <li v-for="color in colors">
-        {{ color.name }}
-    </li>
-</ul>
-<button v-on:click="onClick">Click!</button>
+    <p>
+        <input type="text" v-model="keyword">
+    </p>
+    <p>{{ message }}</p>
+    <ul>
+        <li v-for="item in items">
+            <a v-bind:href="item.url" target="_blank">
+                {{ item.title }}
+            </a> 
+            likes: {{ item.likes_count }}
+        </li>
+    </ul>
 </template>
 
 <style scoped>
