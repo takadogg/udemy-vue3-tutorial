@@ -1,30 +1,34 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
 
-const lastName = ref('')
-const firstName = ref('')
+const colors = ref([
+    { name: 'Red'},
+    { name: 'Green'},
+    { name: 'Blue'},
+])
 
-// const fullName = computed(() => {
-//     return `${lastName.value} ${firstName.value}`
-// })
-
-const fullName = ref('')
-
-watch(
-    () => lastName.value,
-    () => fullName.value = `${lastName.value} ${firstName.value}`
+watch (
+    () => colors.value,
+    () => {
+        console.log('Update!')
+    },
+    { deep: true }
 )
-watch(
-    () => firstName.value,
-    () => fullName.value = `${lastName.value} ${firstName.value}`
-)
+
+function onClick() {
+    if (!colors.value[1]) return
+
+    colors.value[1].name = 'White'
+}
 </script>
 
 <template>
-    <input type="text" placeholder="名字" v-model="lastName">
-    <input type="text" placeholder="氏名" v-model="firstName">
-
-    <p>{{ fullName }}</p>
+<ul>
+    <li v-for="color in colors">
+        {{ color.name }}
+    </li>
+</ul>
+<button v-on:click="onClick">Click!</button>
 </template>
 
 <style scoped>
