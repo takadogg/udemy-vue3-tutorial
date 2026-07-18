@@ -2,22 +2,19 @@
 import { ref } from 'vue';
 
 const counter = ref(0)
+const message = ref('')
 
-function onClick(event: Event) {
-    counter.value++
+function onClick(event: Event, value: string) {
+    console.log(message)
+    message.value = value
+
     console.log(event)
-    const target = event.target as HTMLButtonElement
-    console.log(target)
-    console.log(target.tagName)
-    console.log(target.innerHTML)
-    console.log(target.type)
-    console.log(target.id)
 }
 </script>
 
 <template>
-<button v-on:click="onClick">Click!</button>
-<p>{{ counter }}</p>
+<button v-on:click="onClick($event, 'Vue.js')">Click!</button>
+<p>{{ message }}</p>
 
 </template>
 
